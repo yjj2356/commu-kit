@@ -55,27 +55,36 @@
 
 ## 5. Vercel에 올리기
 
-### 5-1. 코드를 GitHub에 올리기 (처음 한 번)
+### 5-1. 키트 파일 올리기 (GitHub — 처음 써 보셔도 괜찮습니다)
 
-1. <https://github.com> 에 가입합니다.
-2. 오른쪽 위 **+** → **New repository** → 이름을 적고 **Private** 로 만듭니다.
-3. 만든 저장소 화면에서 **uploading an existing file** 을 눌러 이 키트 폴더의 파일을 끌어다 놓습니다.
-   - `node_modules` · `dist` 폴더와 `.env` 파일은 **올리지 마세요.**
-4. **Commit changes** 를 누릅니다.
+> GitHub은 **웹사이트 파일을 올려 두는 무료 클라우드(구글 드라이브 같은 곳)**입니다.  
+> 복잡한 개발 기능은 하나도 쓰지 않고, **새 폴더 만들기 → 파일 끌어다 놓기** 딱 두 번만 합니다.
 
-### 5-2. Vercel에서 가져오기
+1. <https://github.com> 에 들어가 **Sign up** 으로 무료 가입합니다. (이메일 인증까지 완료)
+2. 로그인 후 오른쪽 위 **`+`** → **New repository** *(새 폴더 만들기)* 를 누릅니다.
+3. 아래 2가지만 고르고 맨 아래 초록색 **Create repository** 를 누릅니다.
+   - **Repository name**: 아무 영어 이름 (예: `my-commu`)
+   - 공개 범위: **Private** *(나만 보기 — 체크)*
+4. 다음 화면 위쪽의 파란 글씨 **`uploading an existing file`** *(파일 올리기)* 를 누릅니다.
+5. 내 컴퓨터의 이 키트 폴더를 열어, 안의 파일과 폴더를 전부 선택해 브라우저 네모 칸에 끌어다 놓습니다.
+   - `node_modules` · `dist` 폴더와 `.env` 파일이 있다면 그것만 빼고 올려 주세요.
+6. 파일이 다 올라가면 아래 초록색 **Commit changes** *(저장하기)* 를 누릅니다.
 
-1. <https://vercel.com> 에 **GitHub 계정으로** 가입합니다.
-2. **Add New…** → **Project** → 방금 만든 저장소 옆 **Import**
-3. Framework Preset 이 **Vite** 로 잡혀 있는지 확인합니다. (Build Command `npm run build`, Output Directory `dist` — 키트의 `vercel.json` 이 자동으로 맞춰 줍니다)
-4. **Environment Variables** 를 펼치고 두 개를 넣습니다.
+### 5-2. 웹사이트 주소 만들기 (Vercel)
+
+1. <https://vercel.com> 에 들어가 **Sign Up** → **Continue with GitHub** *(방금 만든 깃허브 계정으로 로그인)* 를 누릅니다.
+2. **Add New…** → **Project** → 방금 만든 폴더(`my-commu`) 옆 **Import** *(가져오기)* 클릭
+3. Framework Preset 이 **Vite** 로 잡혀 있는지 확인합니다. (보통 자동으로 맞춰집니다)
+4. **Environment Variables** *(연결 열쇠 넣는 곳)* 를 눌러 펼치고, 4단계에서 복사한 두 값을 넣습니다.
 
    | Name | Value |
    |---|---|
    | `VITE_SUPABASE_URL` | 4단계의 Project URL |
    | `VITE_SUPABASE_ANON_KEY` | 4단계의 anon public 키 |
 
-5. **Deploy** → 1~2분 뒤 `https://내프로젝트.vercel.app` 주소가 생깁니다.
+   *(각 줄을 입력하고 옆의 **Add** 버튼을 눌러 주세요)*
+
+5. 맨 아래 **Deploy** *(사이트 열기)* → 1~2분 뒤 `https://내프로젝트.vercel.app` 주소가 생깁니다.
 
 > 환경변수를 나중에 넣거나 바꿨다면 Vercel 프로젝트의 **Deployments** → 맨 위 배포 옆 **⋯** → **Redeploy** 를 눌러야 반영됩니다.
 > 환경변수가 비어 있으면 사이트가 **로컬 데모 모드**(각자 브라우저에만 저장되는 체험판)로 뜹니다. 로그인 화면 아래에 “로컬 데모 모드” 안내가 보이면 환경변수가 안 들어간 것입니다.
