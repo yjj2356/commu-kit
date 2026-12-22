@@ -21,9 +21,13 @@
 
 1. <https://supabase.com> 에 가입하고 로그인합니다.
 2. **New project** 를 누릅니다.
-   - Name: 아무 이름 (예: `bluehour`)
+   - Project name: 아무 이름 (예: `bluehour`)
    - Database Password: 길고 어려운 비밀번호 (따로 적어 두세요. 키트에서는 쓰지 않습니다)
-   - Region: **Northeast Asia (Seoul)** 를 고르면 빠릅니다.
+   - Region: 기본값 **Asia-Pacific** 그대로 두면 됩니다. (서울을 꼭 고르고 싶으면 아래 **Need a specific region?** 을 눌러 **Northeast Asia (Seoul)** 선택 — 안 해도 됩니다)
+   - Data access: 체크 칸은 **기본값 그대로** 둡니다.
+     - **Enable Data API** — 반드시 체크 (끄면 사이트가 창고에 연결하지 못합니다)
+     - **Grant API access to new tables automatically** — 체크해 둬도, 꺼도 괜찮습니다. (`schema.sql` 이 필요한 권한을 직접 줍니다. 옆에 "끄는 걸 추천"이라고 적혀 있지만 이 키트에서는 상관없습니다)
+     - **Enable RLS on new tables automatically** — 체크해 둬도, 꺼도 괜찮습니다. (`schema.sql` 이 모든 표에 직접 켭니다)
 3. **Create new project** → 1~2분 기다리면 준비됩니다.
 
 ## 2. `schema.sql` 실행하기

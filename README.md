@@ -31,9 +31,11 @@
 캐릭터, 글, 사진, 조사 기록이 저장되는 무료 창고입니다.
 1. [Supabase](https://supabase.com)에 들어가 무료 가입합니다. (구글 계정 가능)
 2. **New project** 버튼을 누릅니다.
-   - **Name**: 아무 영어 이름 (예: `mycommu`)
-   - **Database Password**: 비밀번호 아무거나 길게 입력
-   - **Region**: **Northeast Asia (Seoul)** 선택 → **Create new project** 클릭 후 1~2분 대기
+   - **Project name**: 아무 영어 이름 (예: `mycommu`)
+   - **Database Password**: 비밀번호 아무거나 길게 입력 (키트에서는 쓰지 않습니다)
+   - **Region**: 기본값 **Asia-Pacific** 그대로 두면 됩니다.
+   - **Data access**(체크 칸 3개): **건드리지 말고 그대로** 두세요. 특히 **Enable Data API** 는 꼭 체크된 상태여야 합니다.
+   - 맨 아래 **Create new project** 클릭 후 1~2분 대기
 3. 왼쪽 메뉴에서 **SQL Editor** → **New query**를 누릅니다.
 4. 이 페이지의 [`supabase/schema.sql`](supabase/schema.sql)을 새 탭으로 열고, 오른쪽 위 **복사 아이콘(Copy raw file)**을 눌러 전부 복사한 뒤 Supabase 빈 칸에 붙여 넣습니다(`Ctrl+V`).
 5. 오른쪽 아래 **Run** 버튼을 누릅니다.

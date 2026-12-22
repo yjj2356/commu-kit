@@ -468,6 +468,12 @@ alter table public.investigation_sessions enable row level security;
 alter table public.investigation_states   enable row level security;
 alter table public.investigation_logs     enable row level security;
 
+-- 테이블 접근 권한을 직접 준다. 프로젝트 만들 때 "Grant API access to new tables
+-- automatically" 를 껐어도 동작하게 하기 위함. 실제로 누가 무엇을 보는지는 위 RLS 정책이 막는다.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
 -- community_settings: 누구나 읽기(로그인 화면 로고·테마), 운영자 수정
 drop policy if exists community_settings_select on public.community_settings;
 create policy community_settings_select on public.community_settings for select to anon, authenticated using (true);
