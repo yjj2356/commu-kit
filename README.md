@@ -1,26 +1,13 @@
 # 자캐커뮤 키트
 
-코딩이나 깃허브(GitHub)를 전혀 몰라도 **무료로 나만의 자캐커뮤 웹사이트를 열 수 있는 키트**입니다.  
+코딩이나 깃허브(GitHub)를 전혀 몰라도 **버튼 몇 번으로 무료 자캐커뮤 웹사이트를 열 수 있는 키트**입니다.  
 이야기(역극) 타임라인부터 오너 대화, 평면도 조사, 커뮤 꾸미기, 기록 백업까지 한곳에 들어 있습니다.
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY&envDescription=Supabase%20Project%20Settings%20%E2%86%92%20API%EC%97%90%EC%84%9C%20%EB%B3%B5%EC%82%AC%ED%95%9C%20Project%20URL%EA%B3%BC%20anon%20public%20%ED%82%A4%EB%A5%BC%20%EB%84%A3%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.&envLink=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit%2Fblob%2Fmain%2FSETUP.md&project-name=my-commu&repository-name=my-commu)
+
 > **준비물**: 이메일 주소 하나 (무료 서비스 가입용)  
-> **걸리는 시간**: 처음 한 번만, 약 10분  
+> **걸리는 시간**: 처음 한 번만, 약 5~10분 (파일 다운로드 · 설치 필요 없음!)  
 > **비용**: 무료 요금제로 시작 가능 (소규모 커뮤 10~50명 기준)
-
----
-
-## 먼저 알아 두면 편한 3가지 이름
-
-어려운 영어 이름이 나오지만, 역할은 아주 단순합니다.
-
-| 이름 | 쉬운 설명 | 하는 일 |
-|---|---|---|
-| **Supabase** *(수파베이스)* | 커뮤 **보관 창고** | 캐릭터, 글, 사진, 조사 기록을 저장합니다. |
-| **GitHub** *(깃허브)* | 파일 **구글 드라이브** | 이 키트 파일들을 올려 두는 무료 창고입니다. |
-| **Vercel** *(버셀)* | 커뮤 **웹사이트 주소** | GitHub에 올린 파일을 `https://내커뮤.vercel.app` 사이트로 띄워 줍니다. |
-
-> **왜 3개나 쓰나요?**  
-> 서버비를 내지 않고 **무료로** 나만의 커뮤를 안전하게 운영하기 위해서입니다. 처음 한 번만 연결해 두면, 커뮤를 여는 동안에는 이 사이트들에 다시 들어갈 일이 거의 없습니다.
 
 ---
 
@@ -36,64 +23,52 @@
 
 ---
 
-## 내 커뮤 여는 법 (처음부터 끝까지 따라 하기)
+## 내 커뮤 여는 법 (다운로드 없이 딱 4단계)
 
-영어 버튼이 나와도 겁먹지 마세요. **적혀 있는 버튼 이름만 그대로 찾아 누르면 됩니다.**
+파일을 내려받거나 깃허브에 직접 올릴 필요가 없습니다. 아래 순서대로 **복사 → 붙여넣기 → 버튼 클릭**만 하세요.
 
 ### 1단계. 보관 창고 만들기 (Supabase)
-1. [Supabase](https://supabase.com)에 들어가 **Start your project**를 눌러 무료 가입합니다. (구글 계정으로도 가능)
+캐릭터, 글, 사진, 조사 기록이 저장되는 무료 창고입니다.
+1. [Supabase](https://supabase.com)에 들어가 무료 가입합니다. (구글 계정 가능)
 2. **New project** 버튼을 누릅니다.
    - **Name**: 아무 영어 이름 (예: `mycommu`)
-   - **Database Password**: 비밀번호 아무거나 길게 입력 (키트에서는 쓰지 않지만 혹시 몰라 메모)
+   - **Database Password**: 비밀번호 아무거나 길게 입력
    - **Region**: **Northeast Asia (Seoul)** 선택 → **Create new project** 클릭 후 1~2분 대기
 3. 왼쪽 메뉴에서 **SQL Editor** → **New query**를 누릅니다.
-4. 이 키트 폴더 안의 `supabase` 폴더 → `schema.sql` 파일을 메모장으로 열어서 **전부 복사(`Ctrl+A` → `Ctrl+C`)**한 뒤 빈 칸에 붙여 넣습니다(`Ctrl+V`).
+4. 이 페이지의 [`supabase/schema.sql`](supabase/schema.sql)을 새 탭으로 열고, 오른쪽 위 **복사 아이콘(Copy raw file)**을 눌러 전부 복사한 뒤 Supabase 빈 칸에 붙여 넣습니다(`Ctrl+V`).
 5. 오른쪽 아래 **Run** 버튼을 누릅니다.
-   - 아래쪽에 `Success. No rows returned`가 뜨면 성공! (게시판·그림 저장소·권한 규칙이 자동으로 만들어졌습니다.)
+   - `Success. No rows returned`가 뜨면 성공! (게시판·그림 저장소·권한 규칙이 한 번에 만들어집니다.)
 
-### 2단계. 아이디 가입 켜기 (딱 스위치 하나)
-이 키트는 이메일 대신 **아이디**로 가입하기 때문에, 이메일 인증 스위치만 꺼 두면 됩니다.
-1. Supabase 왼쪽 메뉴 **Authentication** → **Sign In / Providers** → **Email** 클릭
-2. **Confirm email** 스위치를 **끄고(회색)** 아래 **Save** 버튼 클릭
+### 2단계. 아이디 가입 켜고, 연결 열쇠 2개 복사하기
+1. **이메일 인증 끄기** *(이 키트는 이메일 대신 아이디로 가입합니다)*
+   - Supabase 왼쪽 메뉴 **Authentication** → **Sign In / Providers** → **Email** 클릭
+   - **Confirm email** 스위치를 **끄고(회색)** 아래 **Save** 클릭
+2. **열쇠 2개 복사하기**
+   - Supabase 왼쪽 맨 아래 톱니바퀴(**Project Settings**) → **API** 클릭
+   - 아래 2가지를 메모장에 복사해 둡니다.
+     - **Project URL** (`https://어쩌구.supabase.co` 모양)
+     - **anon public** 키 (`eyJ...`로 시작하는 아주 긴 글자)
+     - *(※ `service_role` 키는 절대 복사하지 마세요!)*
 
-### 3단계. 연결 열쇠 2개 복사해 두기
-1. Supabase 왼쪽 맨 아래 톱니바퀴(**Project Settings**) → **API** 클릭
-2. 화면에 나오는 아래 2가지를 메모장에 복사해 둡니다.
-   - **Project URL** (`https://어쩌구.supabase.co` 모양)
-   - **anon public** 키 (`eyJ...`로 시작하는 아주 긴 글자)
-   - *(※ `service_role` 키는 절대 복사하지 마세요!)*
+### 3단계. 웹사이트 버튼 하나로 열기 (Vercel)
+아래 **Deploy** 버튼을 누르면 웹사이트 주소(`https://내커뮤.vercel.app`)가 자동으로 만들어집니다.
 
-### 4단계. 키트 파일 올리기 (GitHub — 구글 드라이브처럼 쓰기)
-> **GitHub을 처음 써 보시나요?** 복잡한 기능은 하나도 안 씁니다. **새 폴더 만들고 → 파일 끌어다 놓기**, 딱 두 번만 합니다.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY&envDescription=Supabase%20Project%20Settings%20%E2%86%92%20API%EC%97%90%EC%84%9C%20%EB%B3%B5%EC%82%AC%ED%95%9C%20Project%20URL%EA%B3%BC%20anon%20public%20%ED%82%A4%EB%A5%BC%20%EB%84%A3%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.&envLink=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit%2Fblob%2Fmain%2FSETUP.md&project-name=my-commu&repository-name=my-commu)
 
-1. [GitHub](https://github.com)에 들어가 **Sign up**을 눌러 무료 가입합니다. (이메일 인증까지 완료)
-2. 로그인 후 오른쪽 위 **`+`** 버튼 → **New repository** *(새 폴더 만들기)* 클릭
-3. 아래 2가지만 고르고 맨 아래 초록색 **Create repository** 클릭
-   - **Repository name**: 아무 영어 이름 (예: `my-commu`)
-   - 공개 범위: **Private** *(나만 보기 — 체크!)*
-4. 다음 화면 위쪽 설명 중에 파란 글씨 **`uploading an existing file`** *(파일 올리기)*를 클릭합니다.
-5. 내 컴퓨터에 있는 이 키트 폴더를 열고, **안에 들어 있는 파일과 폴더를 전부 선택해서** 브라우저 네모 칸에 끌어다 놓습니다.
-   - *(※ 만약 `node_modules`나 `dist` 폴더가 있다면 그 둘은 빼고 올려 주세요. ZIP을 그대로 풀었다면 보통 없습니다.)*
-6. 업로드가 끝나면 아래 초록색 **Commit changes** *(저장하기)* 버튼을 누릅니다. 끝!
+1. 로그인 화면이 나오면 **Continue with GitHub**를 누릅니다.
+   - *(깃허브 계정이 없다면 여기서 이메일로 1분 만에 무료 가입만 하시면 됩니다. 깃허브 사용법은 몰라도 됩니다!)*
+2. **Create Git Repository** 화면이 나오면 이름(예: `my-commu`)만 확인하고 **Create** 클릭 *(내 계정으로 키트가 자동 복사됩니다)*
+3. **Configure Project** 화면에 입력 칸 2개가 자동으로 뜹니다. 2단계에서 복사해 둔 값을 붙여 넣습니다.
+   - `VITE_SUPABASE_URL` → **Project URL**
+   - `VITE_SUPABASE_ANON_KEY` → **anon public 키**
+4. **Deploy** 클릭 → 1~2분 기다리면 완성된 사이트 주소가 뜹니다!
 
-> **팁 (배포용 링크로 키트를 받으신 경우)**  
-> 키트를 공개 주소로 받아서 **「Vercel로 바로 열기」** 버튼이 있다면, 4단계를 통째로 건너뛰고 버튼 하나만 눌러 5단계로 바로 넘어가도 됩니다.
-
-### 5단계. 웹사이트 주소 만들기 (Vercel)
-1. [Vercel](https://vercel.com)에 들어가 **Sign Up** → **Continue with GitHub** *(방금 만든 깃허브 계정으로 로그인)*를 누릅니다.
-2. **Add New…** → **Project** 클릭
-3. 목록에 방금 만든 `my-commu`가 보입니다. 옆의 **Import** *(가져오기)* 버튼 클릭
-4. 화면 중간의 **Environment Variables** *(연결 열쇠 넣는 곳)* 글자를 눌러 펼친 뒤, 3단계에서 복사해 둔 2개를 그대로 입력합니다.
-   - 첫 번째 줄: Name 칸에 `VITE_SUPABASE_URL` / Value 칸에 **Project URL** 붙여넣기 → **Add**
-   - 두 번째 줄: Name 칸에 `VITE_SUPABASE_ANON_KEY` / Value 칸에 **anon public 키** 붙여넣기 → **Add**
-5. 맨 아래 **Deploy** *(사이트 열기)* 버튼 클릭 → 1~2분 기다리면 `https://내커뮤.vercel.app` 주소가 완성됩니다!
-
-### 6단계. 대표 운영자 계정 만들기
+### 4단계. 대표 운영자 계정 만들기
 1. 완성된 주소에 처음 들어가면 **「초기 설정 — 대표 운영자 만들기」** 화면이 뜹니다.
-2. 커뮤 이름, 운영자 아이디, 비밀번호(8자 이상), 오너 별명을 적고 만들면 바로 개장 준비 끝!
+2. 커뮤 이름, 운영자 아이디, 비밀번호(8자 이상), 오너 별명을 적고 만들면 개장 준비 끝!
    - 이 화면은 **딱 한 번만** 나옵니다. 주소가 열리자마자 바로 만들어 두세요.
 
-> 중간에 화면이 다르거나 오류가 나면 [SETUP.md](SETUP.md)의 **자주 막히는 곳** 표를 확인해 보세요.
+> 중간에 막히거나 오류가 나면 [SETUP.md](SETUP.md)의 **자주 막히는 곳** 표를 확인해 보세요.
 
 ---
 
@@ -119,7 +94,7 @@
 <details>
 <summary><b>(선택) 배포 전에 내 컴퓨터에서 미리 구경해 보기</b> — 명령어 입력이 필요합니다</summary>
 
-Supabase나 GitHub에 가입하지 않고도 예시 커뮤(**Blue Hour**)가 들어 있는 체험판을 내 컴퓨터에서 띄워 볼 수 있습니다.
+Supabase나 Vercel에 가입하지 않고도 예시 커뮤(**Blue Hour**)가 들어 있는 체험판을 내 컴퓨터에서 띄워 볼 수 있습니다.
 
 1. [Node.js](https://nodejs.org)에서 **LTS** 버전을 설치합니다.
 2. 이 키트 폴더의 주소창을 클릭하고 `cmd`를 입력해 엔터를 누릅니다.

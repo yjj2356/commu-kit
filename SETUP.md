@@ -30,7 +30,7 @@
 
 1. 왼쪽 메뉴 **SQL Editor** 를 누릅니다.
 2. **New query** 를 누릅니다.
-3. 이 키트 폴더의 `supabase/schema.sql` 파일을 메모장으로 열어 **전부 복사**(Ctrl+A → Ctrl+C)한 뒤 붙여 넣습니다.
+3. GitHub 페이지에서 [`supabase/schema.sql`](supabase/schema.sql) 을 열어 오른쪽 위 **복사 아이콘(Copy raw file)** 을 누르거나, 컴퓨터의 `supabase/schema.sql` 파일을 메모장으로 열어 **전부 복사**(Ctrl+A → Ctrl+C)한 뒤 붙여 넣습니다.
 4. 오른쪽 아래 **Run** 을 누릅니다. `Success. No rows returned` 가 나오면 끝입니다.
 
 > 테이블 · 권한 규칙 · 그림 저장소(`commu-media`) · 실시간 알림까지 한 번에 만들어집니다.
@@ -55,36 +55,32 @@
 
 ## 5. Vercel에 올리기
 
-### 5-1. 키트 파일 올리기 (GitHub — 처음 써 보셔도 괜찮습니다)
+### 방법 A. 버튼 하나로 바로 올리기 (추천 — 깃허브 사용법 몰라도 됨)
 
-> GitHub은 **웹사이트 파일을 올려 두는 무료 클라우드(구글 드라이브 같은 곳)**입니다.  
-> 복잡한 개발 기능은 하나도 쓰지 않고, **새 폴더 만들기 → 파일 끌어다 놓기** 딱 두 번만 합니다.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY&envDescription=Supabase%20Project%20Settings%20%E2%86%92%20API%EC%97%90%EC%84%9C%20%EB%B3%B5%EC%82%AC%ED%95%9C%20Project%20URL%EA%B3%BC%20anon%20public%20%ED%82%A4%EB%A5%BC%20%EB%84%A3%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.&envLink=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit%2Fblob%2Fmain%2FSETUP.md&project-name=my-commu&repository-name=my-commu)
 
-1. <https://github.com> 에 들어가 **Sign up** 으로 무료 가입합니다. (이메일 인증까지 완료)
-2. 로그인 후 오른쪽 위 **`+`** → **New repository** *(새 폴더 만들기)* 를 누릅니다.
-3. 아래 2가지만 고르고 맨 아래 초록색 **Create repository** 를 누릅니다.
-   - **Repository name**: 아무 영어 이름 (예: `my-commu`)
-   - 공개 범위: **Private** *(나만 보기 — 체크)*
-4. 다음 화면 위쪽의 파란 글씨 **`uploading an existing file`** *(파일 올리기)* 를 누릅니다.
-5. 내 컴퓨터의 이 키트 폴더를 열어, 안의 파일과 폴더를 전부 선택해 브라우저 네모 칸에 끌어다 놓습니다.
-   - `node_modules` · `dist` 폴더와 `.env` 파일이 있다면 그것만 빼고 올려 주세요.
-6. 파일이 다 올라가면 아래 초록색 **Commit changes** *(저장하기)* 를 누릅니다.
-
-### 5-2. 웹사이트 주소 만들기 (Vercel)
-
-1. <https://vercel.com> 에 들어가 **Sign Up** → **Continue with GitHub** *(방금 만든 깃허브 계정으로 로그인)* 를 누릅니다.
-2. **Add New…** → **Project** → 방금 만든 폴더(`my-commu`) 옆 **Import** *(가져오기)* 클릭
-3. Framework Preset 이 **Vite** 로 잡혀 있는지 확인합니다. (보통 자동으로 맞춰집니다)
-4. **Environment Variables** *(연결 열쇠 넣는 곳)* 를 눌러 펼치고, 4단계에서 복사한 두 값을 넣습니다.
+1. 위 **Deploy** 버튼을 누릅니다.
+2. **Continue with GitHub** 로 로그인합니다. (GitHub 계정이 없다면 여기서 이메일로 무료 가입만 한 번 하시면 됩니다)
+3. **Create Git Repository** 화면에서 저장소 이름(예: `my-commu`)을 확인하고 **Create** 를 누릅니다. *(키트가 내 계정으로 자동 복사됩니다)*
+4. **Configure Project** 화면에 나오는 입력 칸 2개에 4단계에서 복사한 값을 붙여 넣습니다.
 
    | Name | Value |
    |---|---|
    | `VITE_SUPABASE_URL` | 4단계의 Project URL |
    | `VITE_SUPABASE_ANON_KEY` | 4단계의 anon public 키 |
 
-   *(각 줄을 입력하고 옆의 **Add** 버튼을 눌러 주세요)*
+5. **Deploy** 를 누르고 1~2분 기다리면 `https://내프로젝트.vercel.app` 주소가 완성됩니다.
 
-5. 맨 아래 **Deploy** *(사이트 열기)* → 1~2분 뒤 `https://내프로젝트.vercel.app` 주소가 생깁니다.
+<details>
+<summary><b>방법 B. ZIP 파일로 받아서 직접 올리는 경우</b></summary>
+
+1. <https://github.com> 에 가입하고 로그인한 뒤, 오른쪽 위 **`+`** → **New repository** *(새 폴더 만들기)* → 이름을 적고 **Private** 으로 만듭니다.
+2. 다음 화면의 파란 글씨 **`uploading an existing file`** 을 눌러 ZIP을 푼 폴더 안의 파일을 전부 끌어다 놓습니다. (`node_modules` · `dist` · `.env` 제외)
+3. 아래 **Commit changes** 를 누릅니다.
+4. <https://vercel.com> 에 **Continue with GitHub** 로 로그인 → **Add New…** → **Project** → 만든 저장소 옆 **Import** 클릭
+5. **Environment Variables** 에 `VITE_SUPABASE_URL` 과 `VITE_SUPABASE_ANON_KEY` 를 넣고 **Deploy** 클릭
+
+</details>
 
 > 환경변수를 나중에 넣거나 바꿨다면 Vercel 프로젝트의 **Deployments** → 맨 위 배포 옆 **⋯** → **Redeploy** 를 눌러야 반영됩니다.
 > 환경변수가 비어 있으면 사이트가 **로컬 데모 모드**(각자 브라우저에만 저장되는 체험판)로 뜹니다. 로그인 화면 아래에 “로컬 데모 모드” 안내가 보이면 환경변수가 안 들어간 것입니다.
