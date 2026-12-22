@@ -50,18 +50,23 @@
 
 ## 4. 주소 두 개 복사해 두기
 
-1. 왼쪽 아래 톱니바퀴 **Project Settings** → **API** (또는 **Data API** / **API Keys**)
-2. 아래 두 값을 메모장에 복사해 둡니다.
-   - **Project URL** — `https://abcdefgh.supabase.co` 같은 모양
-   - **anon public** 키 — `eyJ...` 로 시작하는 긴 글자
+아래 두 값을 메모장에 복사해 둡니다.
 
-> `service_role` 키는 **절대 쓰지 마세요.** 키트에 필요한 것은 `anon public` 하나뿐입니다.
+- **Project URL** (`https://어쩌구.supabase.co` 모양)
+  - 왼쪽 맨 아래 톱니바퀴(**Project Settings**) → **Data API** 를 누르면 보이는 주소를 복사합니다.
+  - 못 찾겠으면: 같은 메뉴의 **General** 에 있는 **Project ID**(영어 20글자 정도)를 복사해서 `https://` + Project ID + `.supabase.co` 로 이어 붙이면 됩니다.
+- **Publishable key** (`sb_publishable_` 로 시작하는 글자)
+  - **Project Settings** → **API Keys** → **Publishable key** 칸 옆 **복사 버튼**을 누릅니다.
+  - *(예전 안내서의 `anon public` 키(`eyJ...`)도 똑같이 쓸 수 있습니다. 둘 중 하나만 있으면 됩니다.)*
+- *(※ 아래쪽 **Secret keys**(`sb_secret_...`)와 `service_role` 키는 절대 복사하지 마세요!)*
+
+> 키트에 필요한 열쇠는 **Publishable key**(또는 예전 이름 `anon public`) 하나뿐입니다. 이 키는 공개돼도 안전하도록 만들어진 키입니다.
 
 ## 5. Vercel에 올리기
 
 ### 방법 A. 버튼 하나로 바로 올리기 (추천 — 깃허브 사용법 몰라도 됨)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY&envDescription=Supabase%20Project%20Settings%20%E2%86%92%20API%EC%97%90%EC%84%9C%20%EB%B3%B5%EC%82%AC%ED%95%9C%20Project%20URL%EA%B3%BC%20anon%20public%20%ED%82%A4%EB%A5%BC%20%EB%84%A3%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.&envLink=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit%2Fblob%2Fmain%2FSETUP.md&project-name=my-commu&repository-name=my-commu)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY&envDescription=Supabase%EC%97%90%EC%84%9C%20%EB%B3%B5%EC%82%AC%ED%95%9C%20Project%20URL%EA%B3%BC%20Publishable%20key(sb_publishable_%EB%A1%9C%20%EC%8B%9C%EC%9E%91)%EB%A5%BC%20%EB%84%A3%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.&envLink=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit%2Fblob%2Fmain%2FSETUP.md&project-name=my-commu&repository-name=my-commu)
 
 1. 위 **Deploy** 버튼을 누릅니다.
 2. **Continue with GitHub** 로 로그인합니다. (GitHub 계정이 없다면 여기서 이메일로 무료 가입만 한 번 하시면 됩니다)
@@ -71,7 +76,7 @@
    | Name | Value |
    |---|---|
    | `VITE_SUPABASE_URL` | 4단계의 Project URL |
-   | `VITE_SUPABASE_ANON_KEY` | 4단계의 anon public 키 |
+   | `VITE_SUPABASE_ANON_KEY` | 4단계의 Publishable key (칸 이름은 ANON 이지만 여기에 넣으면 됩니다) |
 
 5. **Deploy** 를 누르고 1~2분 기다리면 `https://내프로젝트.vercel.app` 주소가 완성됩니다.
 
@@ -92,7 +97,7 @@
 1. **사이트 파일 받기**: [commu-site.zip 다운로드](https://github.com/yjj2356/commu-kit/releases/latest/download/commu-site.zip) → 받은 파일을 오른쪽 클릭 → **압축 풀기**
 2. **열쇠 넣기**: 풀린 `commu-site` 폴더 안의 `config.js` 파일을 오른쪽 클릭 → **연결 프로그램 → 메모장**으로 엽니다.
    - `supabaseUrl: ""` 의 따옴표 안에 **Project URL** 을 붙여 넣습니다.
-   - `supabaseAnonKey: ""` 의 따옴표 안에 **anon public 키**를 붙여 넣습니다.
+   - `supabaseAnonKey: ""` 의 따옴표 안에 **Publishable key** 를 붙여 넣습니다.
    - 따옴표·쉼표는 지우지 말고, `Ctrl+S` 로 저장합니다.
 3. **사이트 올리기 (Netlify)**: [Netlify](https://app.netlify.com/signup)에 이메일로 무료 가입하고 로그인합니다.
    - [app.netlify.com/drop](https://app.netlify.com/drop) 에 들어가 `commu-site` **폴더째로** 화면에 끌어다 놓습니다.
@@ -158,7 +163,7 @@ Supabase 없이 화면을 바로 둘러볼 수 있습니다. 데이터는 그 �
 |---|---|
 | 가입 · 초기 설정에서 오류가 난다 | 3단계 **Confirm email** 을 껐는지 확인 |
 | 로그인 화면에 “로컬 데모 모드”가 보인다 | Vercel: 환경변수 2개 이름 · 값 확인 → **Redeploy** / Netlify: `config.js` 따옴표 안에 값이 들어갔는지 확인 후 폴더 다시 올리기 |
-| “서버에 연결하지 못했습니다” | `VITE_SUPABASE_URL` 이 `https://….supabase.co` 형태인지, 키가 `anon public` 인지 확인 |
+| “서버에 연결하지 못했습니다” | `VITE_SUPABASE_URL` 이 `https://….supabase.co` 형태인지, 키가 `sb_publishable_...`(또는 `anon public`)인지 확인 — `sb_secret_` 키를 넣으면 안 됩니다 |
 | 그림이 안 올라간다 | 2단계 `schema.sql` 을 끝까지 실행했는지 확인 (그림 저장소도 여기서 만들어짐). 그림은 10MB 이하만 |
 | 다른 사람 글이 바로 안 보인다 | `schema.sql` 을 다시 한 번 실행 (실시간 알림 설정 포함) |
 | 비밀번호를 잊었다는 오너가 있다 | Supabase → Authentication → Users 에서 해당 사용자(`아이디@commu.local`)를 골라 비밀번호 재설정 |

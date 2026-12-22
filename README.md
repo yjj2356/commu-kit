@@ -3,7 +3,7 @@
 코딩이나 깃허브(GitHub)를 전혀 몰라도 **버튼 몇 번으로 무료 자캐커뮤 웹사이트를 열 수 있는 키트**입니다.  
 이야기(역극) 타임라인부터 오너 대화, 평면도 조사, 커뮤 꾸미기, 기록 백업까지 한곳에 들어 있습니다.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY&envDescription=Supabase%20Project%20Settings%20%E2%86%92%20API%EC%97%90%EC%84%9C%20%EB%B3%B5%EC%82%AC%ED%95%9C%20Project%20URL%EA%B3%BC%20anon%20public%20%ED%82%A4%EB%A5%BC%20%EB%84%A3%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.&envLink=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit%2Fblob%2Fmain%2FSETUP.md&project-name=my-commu&repository-name=my-commu)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY&envDescription=Supabase%EC%97%90%EC%84%9C%20%EB%B3%B5%EC%82%AC%ED%95%9C%20Project%20URL%EA%B3%BC%20Publishable%20key(sb_publishable_%EB%A1%9C%20%EC%8B%9C%EC%9E%91)%EB%A5%BC%20%EB%84%A3%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.&envLink=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit%2Fblob%2Fmain%2FSETUP.md&project-name=my-commu&repository-name=my-commu)
 
 > **준비물**: 이메일 주소 하나 (무료 서비스 가입용, 깃허브 없이도 가능)  
 > **걸리는 시간**: 처음 한 번만, 약 5~10분 (파일 다운로드 · 설치 필요 없음!)  
@@ -46,23 +46,26 @@
    - Supabase 왼쪽 메뉴 **Authentication** → **Sign In / Providers** → **Email** 클릭
    - **Confirm email** 스위치를 **끄고(회색)** 아래 **Save** 클릭
 2. **열쇠 2개 복사하기**
-   - Supabase 왼쪽 맨 아래 톱니바퀴(**Project Settings**) → **API** 클릭
    - 아래 2가지를 메모장에 복사해 둡니다.
      - **Project URL** (`https://어쩌구.supabase.co` 모양)
-     - **anon public** 키 (`eyJ...`로 시작하는 아주 긴 글자)
-     - *(※ `service_role` 키는 절대 복사하지 마세요!)*
+       - 왼쪽 맨 아래 톱니바퀴(**Project Settings**) → **Data API** 를 누르면 보이는 주소를 복사합니다.
+       - 못 찾겠으면: 같은 메뉴의 **General** 에 있는 **Project ID**(영어 20글자 정도)를 복사해서 `https://` + Project ID + `.supabase.co` 로 이어 붙이면 됩니다.
+     - **Publishable key** (`sb_publishable_` 로 시작하는 글자)
+       - **Project Settings** → **API Keys** → **Publishable key** 칸 옆 **복사 버튼**을 누릅니다.
+       - *(예전 안내서의 `anon public` 키(`eyJ...`)도 똑같이 쓸 수 있습니다. 둘 중 하나만 있으면 됩니다.)*
+     - *(※ 아래쪽 **Secret keys**(`sb_secret_...`)와 `service_role` 키는 절대 복사하지 마세요!)*
 
 ### 3단계. 웹사이트 버튼 하나로 열기 (Vercel)
 아래 **Deploy** 버튼을 누르면 웹사이트 주소(`https://내커뮤.vercel.app`)가 자동으로 만들어집니다.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY&envDescription=Supabase%20Project%20Settings%20%E2%86%92%20API%EC%97%90%EC%84%9C%20%EB%B3%B5%EC%82%AC%ED%95%9C%20Project%20URL%EA%B3%BC%20anon%20public%20%ED%82%A4%EB%A5%BC%20%EB%84%A3%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.&envLink=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit%2Fblob%2Fmain%2FSETUP.md&project-name=my-commu&repository-name=my-commu)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY&envDescription=Supabase%EC%97%90%EC%84%9C%20%EB%B3%B5%EC%82%AC%ED%95%9C%20Project%20URL%EA%B3%BC%20Publishable%20key(sb_publishable_%EB%A1%9C%20%EC%8B%9C%EC%9E%91)%EB%A5%BC%20%EB%84%A3%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.&envLink=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit%2Fblob%2Fmain%2FSETUP.md&project-name=my-commu&repository-name=my-commu)
 
 1. 로그인 화면이 나오면 **Continue with GitHub**를 누릅니다.
    - *(깃허브 계정이 없다면 여기서 이메일로 1분 만에 무료 가입만 하시면 됩니다. 깃허브 사용법은 몰라도 됩니다!)*
 2. **Create Git Repository** 화면이 나오면 이름(예: `my-commu`)만 확인하고 **Create** 클릭 *(내 계정으로 키트가 자동 복사됩니다)*
 3. **Configure Project** 화면에 입력 칸 2개가 자동으로 뜹니다. 2단계에서 복사해 둔 값을 붙여 넣습니다.
    - `VITE_SUPABASE_URL` → **Project URL**
-   - `VITE_SUPABASE_ANON_KEY` → **anon public 키**
+   - `VITE_SUPABASE_ANON_KEY` → **Publishable key** *(칸 이름에 ANON 이 들어 있지만 여기에 넣으면 됩니다)*
 4. **Deploy** 클릭 → 1~2분 기다리면 완성된 사이트 주소가 뜹니다!
 
 #### 깃허브 계정 없이 하는 방법 (파일로 올리기)
@@ -71,7 +74,7 @@
 1. **사이트 파일 받기**: [commu-site.zip 다운로드](https://github.com/yjj2356/commu-kit/releases/latest/download/commu-site.zip) → 받은 파일을 오른쪽 클릭 → **압축 풀기**
 2. **열쇠 넣기**: 풀린 `commu-site` 폴더 안의 `config.js` 파일을 오른쪽 클릭 → **연결 프로그램 → 메모장**으로 엽니다.
    - `supabaseUrl: ""` 의 따옴표 안에 **Project URL** 을 붙여 넣습니다.
-   - `supabaseAnonKey: ""` 의 따옴표 안에 **anon public 키**를 붙여 넣습니다.
+   - `supabaseAnonKey: ""` 의 따옴표 안에 **Publishable key** 를 붙여 넣습니다.
    - 따옴표·쉼표는 지우지 말고, `Ctrl+S` 로 저장합니다.
 3. **사이트 올리기 (Netlify)**: [Netlify](https://app.netlify.com/signup)에 이메일로 무료 가입하고 로그인합니다.
    - [app.netlify.com/drop](https://app.netlify.com/drop) 에 들어가 `commu-site` **폴더째로** 화면에 끌어다 놓습니다.
