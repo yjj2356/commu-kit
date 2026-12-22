@@ -46,15 +46,10 @@
    - Supabase 왼쪽 메뉴 **Authentication** → **Sign In / Providers** → **Email** 클릭
    - **Confirm email** 스위치를 **끄고(회색)** 아래 **Save** 클릭
 2. **열쇠 2개 복사하기**
-   - 아래 2가지를 메모장에 복사해 둡니다.
-     - **가장 쉬운 방법**: 프로젝트 화면 맨 위의 **Connect** 버튼을 누르면 주소와 열쇠가 한 번에 나옵니다. 거기서 아래 두 값을 복사하세요.
+   - 프로젝트 화면 맨 위의 **Connect** 버튼을 누르면 주소와 열쇠가 한 번에 나옵니다. 아래 2가지를 메모장에 복사해 둡니다.
      - **Project URL** (`https://어쩌구.supabase.co` 모양)
-       - Connect 창에서 못 찾겠으면: 왼쪽 톱니바퀴(**Project Settings**) → **Data API** 에서 복사합니다.
-       - 그래도 없으면: **Project Settings → General** 의 **Project ID**(영어 20글자 정도)를 복사해 `https://` + Project ID + `.supabase.co` 로 이어 붙이면 됩니다.
      - **Publishable key** (`sb_publishable_` 로 시작하는 글자)
-       - **Project Settings** → **API Keys** → **Publishable key** 칸 옆 **복사 버튼**을 누릅니다.
-       - *(예전 안내서의 `anon public` 키(`eyJ...`)도 똑같이 쓸 수 있습니다. 둘 중 하나만 있으면 됩니다.)*
-     - *(※ 아래쪽 **Secret keys**(`sb_secret_...`)와 `service_role` 키는 절대 복사하지 마세요!)*
+     - *(※ `sb_secret_` 로 시작하는 Secret key 와 `service_role` 키는 절대 복사하지 마세요!)*
 
 ### 3단계. 웹사이트 버튼 하나로 열기 (Vercel)
 아래 **Deploy** 버튼을 누르면 웹사이트 주소(`https://내커뮤.vercel.app`)가 자동으로 만들어집니다.
