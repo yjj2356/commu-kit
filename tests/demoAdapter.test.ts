@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createDemoAdapter, MemoryStorage } from '../src/api/demoAdapter';
-import { detectBackendMode } from '../src/api/backend';
+import { detectBackendMode, resolveBackendEnv } from '../src/api/backend';
 import { usernameToEmail, emailToUsername } from '../src/api/rules';
 import type { CommuEvent } from '../src/types';
 import { expectCode, setup } from './helpers';
@@ -11,6 +11,15 @@ describe('backend 선택', () => {
     expect(detectBackendMode({ VITE_SUPABASE_URL: 'https://x.supabase.co' })).toBe('demo');
     expect(detectBackendMode({ VITE_SUPABASE_URL: ' ', VITE_SUPABASE_ANON_KEY: 'k' })).toBe('demo');
     expect(detectBackendMode({ VITE_SUPABASE_URL: 'https://x.supabase.co', VITE_SUPABASE_ANON_KEY: 'k' })).toBe('supabase');
+  });
+
+  it('빌드 환경변수가 없으면 config.js 값을 쓴다', () => {
+    const build = { VITE_SUPABASE_URL: 'https://build.supabase.co', VITE_SUPABASE_ANON_KEY: 'b' };
+    const runtime = { supabaseUrl: 'https://file.supabase.co', supabaseAnonKey: 'f' };
+    expect(resolveBackendEnv(build, runtime)).toBe(build);
+    expect(resolveBackendEnv({}, runtime)).toEqual({ VITE_SUPABASE_URL: 'https://file.supabase.co', VITE_SUPABASE_ANON_KEY: 'f' });
+    expect(detectBackendMode(resolveBackendEnv({}, { supabaseUrl: '', supabaseAnonKey: '' }))).toBe('demo');
+    expect(detectBackendMode(resolveBackendEnv({}, null))).toBe('demo');
   });
 
   it('아이디 ↔ 내부 이메일 매핑', () => {

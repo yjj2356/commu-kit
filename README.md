@@ -5,7 +5,7 @@
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY&envDescription=Supabase%20Project%20Settings%20%E2%86%92%20API%EC%97%90%EC%84%9C%20%EB%B3%B5%EC%82%AC%ED%95%9C%20Project%20URL%EA%B3%BC%20anon%20public%20%ED%82%A4%EB%A5%BC%20%EB%84%A3%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.&envLink=https%3A%2F%2Fgithub.com%2Fyjj2356%2Fcommu-kit%2Fblob%2Fmain%2FSETUP.md&project-name=my-commu&repository-name=my-commu)
 
-> **준비물**: 이메일 주소 하나 (무료 서비스 가입용)  
+> **준비물**: 이메일 주소 하나 (무료 서비스 가입용, 깃허브 없이도 가능)  
 > **걸리는 시간**: 처음 한 번만, 약 5~10분 (파일 다운로드 · 설치 필요 없음!)  
 > **비용**: 무료 요금제로 시작 가능 (소규모 커뮤 10~50명 기준)
 
@@ -62,6 +62,21 @@
    - `VITE_SUPABASE_URL` → **Project URL**
    - `VITE_SUPABASE_ANON_KEY` → **anon public 키**
 4. **Deploy** 클릭 → 1~2분 기다리면 완성된 사이트 주소가 뜹니다!
+
+#### 깃허브 계정 없이 하는 방법 (파일로 올리기)
+깃허브 가입이 부담스러우면 이 방법을 쓰세요. **이메일 가입만으로** 됩니다.
+
+1. **사이트 파일 받기**: [commu-site.zip 다운로드](https://github.com/yjj2356/commu-kit/releases/latest/download/commu-site.zip) → 받은 파일을 오른쪽 클릭 → **압축 풀기**
+2. **열쇠 넣기**: 풀린 `commu-site` 폴더 안의 `config.js` 파일을 오른쪽 클릭 → **연결 프로그램 → 메모장**으로 엽니다.
+   - `supabaseUrl: ""` 의 따옴표 안에 **Project URL** 을 붙여 넣습니다.
+   - `supabaseAnonKey: ""` 의 따옴표 안에 **anon public 키**를 붙여 넣습니다.
+   - 따옴표·쉼표는 지우지 말고, `Ctrl+S` 로 저장합니다.
+3. **사이트 올리기 (Netlify)**: [Netlify](https://app.netlify.com/signup)에 이메일로 무료 가입하고 로그인합니다.
+   - [app.netlify.com/drop](https://app.netlify.com/drop) 에 들어가 `commu-site` **폴더째로** 화면에 끌어다 놓습니다.
+   - 몇 초 뒤 `https://어쩌구.netlify.app` 주소가 생깁니다. **Site configuration → Change site name** 에서 주소 앞부분을 바꿀 수 있습니다.
+
+> 나중에 열쇠를 바꾸려면 `config.js` 를 고친 뒤, Netlify 내 사이트의 **Deploys** 탭 아래 칸에 폴더를 다시 끌어다 놓으면 됩니다.
+> 로그인 화면에 “로컬 데모 모드”가 보이면 `config.js` 에 열쇠가 안 들어간 것입니다.
 
 ### 4단계. 대표 운영자 계정 만들기
 1. 완성된 주소에 처음 들어가면 **「초기 설정 — 대표 운영자 만들기」** 화면이 뜹니다.

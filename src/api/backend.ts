@@ -194,7 +194,32 @@ let instance: Promise<CommuBackend> | null = null;
  * 환경변수를 보고 어댑터를 고른다. 어댑터 모듈은 동적으로 불러와
  * 데모 배포에 Supabase 클라이언트가, 운영 배포에 데모 시드가 섞이지 않게 한다.
  */
-export function createBackend(env: BackendEnv = import.meta.env): Promise<CommuBackend> {
+/** 사이트 폴더의 config.js 가 넣어 두는 값 (깃허브 없이 파일로 올리는 배포용) */
+export interface RuntimeConfig {
+  supabaseUrl?: string;
+  supabaseAnonKey?: string;
+}
+
+/**
+ * 빌드할 때 넣은 환경변수(Vercel)가 있으면 그것을, 없으면 config.js 값을 쓴다.
+ * 둘 다 비어 있으면 데모 모드가 된다.
+ */
+export function resolveBackendEnv(buildEnv: BackendEnv, runtime?: RuntimeConfig | null): BackendEnv {
+  if (detectBackendMode(buildEnv) === 'supabase') return buildEnv;
+  return {
+    VITE_SUPABASE_URL: runtime?.supabaseUrl,
+    VITE_SUPABASE_ANON_KEY: runtime?.supabaseAnonKey,
+  };
+}
+
+function readRuntimeConfig(): RuntimeConfig | null {
+  if (typeof window === 'undefined') return null;
+  return (window as { COMMU_CONFIG?: RuntimeConfig }).COMMU_CONFIG ?? null;
+}
+
+export function createBackend(
+  env: BackendEnv = resolveBackendEnv(import.meta.env, readRuntimeConfig()),
+): Promise<CommuBackend> {
   if (detectBackendMode(env) === 'supabase') {
     return import('./supabaseAdapter').then((m) =>
       m.createSupabaseAdapter({ url: env.VITE_SUPABASE_URL!.trim(), anonKey: env.VITE_SUPABASE_ANON_KEY!.trim() }),

@@ -67,7 +67,7 @@ export function App({ backend: injected }: { backend?: CommuBackend } = {}) {
           <p>
             서버에 연결하지 못했습니다. {fatal}
             <br />
-            환경변수(VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY)와 SETUP.md 를 확인해 주세요.
+            연결 열쇠(Vercel 환경변수 또는 config.js 의 Supabase 주소·키)와 SETUP.md 를 확인해 주세요.
           </p>
         </div>
       </div>
