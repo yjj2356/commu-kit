@@ -1,0 +1,43 @@
+# main 에 푸시될 때마다 사이트 파일(commu-site.zip)을 새로 만들어
+# 다운로드 페이지(Releases)의 "site" 항목에 덮어씁니다.
+# 다운로드 링크: https://github.com/yjj2356/commu-kit/releases/latest/download/commu-site.zip
+name: 사이트 파일 zip 갱신
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-zip
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      # 환경변수 없이 빌드 → 열쇠는 각자 config.js 에 넣는다
+      - run: npm run build
+      - name: zip 만들기
+        run: |
+          rm -rf commu-site commu-site.zip
+          cp -r dist commu-site
+          zip -r commu-site.zip commu-site
+      - name: Releases 에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view site >/dev/null 2>&1 || gh release create site --title "최신 사이트 파일" --notes "main 에 푸시될 때마다 자동으로 갱신됩니다. commu-site.zip 을 받아 압축을 풀고, config.js 에 Supabase 열쇠 2개를 넣은 뒤 Netlify Drop 에 폴더째 끌어다 놓으세요. 자세한 순서는 README 를 보세요." --latest
+          gh release upload site commu-site.zip --clobber
+          gh release edit site --latest
