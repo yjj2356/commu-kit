@@ -9,3 +9,8 @@ dist-ssr
 coverage
 *.log
 .DS_Store
+
+# 개발용 문서 (저장소에는 올리지 않음)
+인수인계.md
+SPEC.md
+mockups/
